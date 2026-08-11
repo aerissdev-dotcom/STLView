@@ -14,13 +14,13 @@ def rotate_vertex(x: float, y: float, z: float, camera: Camera) -> tuple[float, 
     x2 = x * math.cos(ry) + z1 * math.sin(ry)
     z2 = -x * math.sin(ry) + z1 * math.cos(ry)
 
-    x3 = x2 * math.cos(ry) - y1 * math.sin(rz)
+    x3 = x2 * math.cos(rz) - y1 * math.sin(rz)
     y3 = x2 * math.sin(rz) + y1 * math.cos(rz)
 
     return x3, y3, z2
 
 def project_vertex(x: float, y: float, z: float, width: int, height: int, camera: Camera) -> tuple[int, int]:
-    scale = min(width, height) * 0,4 * camera.zoom
+    scale = min(width, height) * 0.4 * camera.zoom
 
     screen_x = int(width / 2 + x * scale)
     screen_y = int(height / 2 - y * scale)

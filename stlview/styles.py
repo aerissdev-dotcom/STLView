@@ -17,3 +17,4 @@ def get_style(name: str) -> dict:
             f"Available styles: {', '.join(STYLES)}"
         )
     return STYLES[name]
+
